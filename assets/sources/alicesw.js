@@ -308,7 +308,7 @@
     },
     key: 'alicesw',
     name: '爱丽丝书屋',
-    version: '0.0.3',
+    version: '0.0.4',
     minAppVersion: '0.9.2',
     type: 'novel',
     category: 'novel',
@@ -471,18 +471,32 @@
       const doc = Park.html.parse(response.body);
       const body = doc.body;
       if (!body) throw Park.error('PARSE', '站点响应格式无效');
-      for (const node of body.querySelectorAll('script,style,noscript,template,[hidden],[aria-hidden="true"]')) node.remove();
+      const hidden = 'script,style,noscript,template,[hidden],[aria-hidden="true"],dialog:not([open]),.hidden';
+      for (const node of body.querySelectorAll(hidden)) node.remove();
+      for (const node of body.querySelectorAll('[style]')) {
+        if (/(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\s*(?:!important\s*)?(?:;|$)/i.test(node.getAttribute('style'))) node.remove();
+      }
+      // 年龄确认不是账号登录。只检查确认控件和弹窗，不匹配小说里的同名语句。
+      for (const node of body.querySelectorAll('button,[role="button"],label,a,dialog,[role="dialog"],[aria-modal="true"]')) {
+        if (/我已年[满滿]/.test(Park.html.text(node))) {
+          throw Park.error('CONFIRM_REQUIRED', '请在站点页面完成年龄确认后重试', { url });
+        }
+      }
+      const title = Park.html.text(body.querySelector('h1'));
+      const excluded = 'nav,aside,footer,header,h1,[class*="comment"],[id*="comment"],[class*="recommend"]';
+      for (const node of body.querySelectorAll(excluded)) node.remove();
       const text = Park.html.text(body);
-      if (/我已年满|我已年滿|请先登录后阅读|登录后可阅读|本章需解锁|解锁本章|购买本章/.test(text)) {
+      if (/本章需解锁|解锁本章|购买本章/.test(text)) {
+        throw Park.error('BLOCKED', '访问受限，请在原站检查权限');
+      }
+      if (/请先登录后阅读|登录后可阅读/.test(text)) {
         throw Park.error('LOGIN_REQUIRED', '小说正文需要账号或站点权限');
       }
       if (response.url !== url) throw Park.error('PARSE', '站点响应格式无效');
       if (/正在加载章节/.test(text)) throw Park.error('TIMEOUT', '章节正文尚未加载，请重试');
       if (/加载章节失败|章节加载失败/.test(text)) throw Park.error('PARSE', '小说正文为空或受限');
 
-      const title = Park.html.text(body.querySelector('h1'));
-      const excluded = 'nav,aside,footer,header,[role="dialog"],h1,[class*="comment"],[id*="comment"],[class*="recommend"]';
-      for (const node of body.querySelectorAll(excluded)) node.remove();
+      for (const node of body.querySelectorAll('dialog,[role="dialog"],[aria-modal="true"]')) node.remove();
       // 优先使用明确的正文区；普通容器须直接承载段落，不按整页文本长度选外层布局。
       const prose = 'article,pre,.prose,[class*="chapter-content"],[class*="reader-content"]';
       let paragraphs = [];

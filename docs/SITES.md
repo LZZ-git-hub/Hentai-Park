@@ -41,7 +41,7 @@ Android 版每日大赛的图文详情可展开或收起原站标签，点按标
 | 录播 | KoreanBJ.club 录播 · SOOP 录播 · PopkonTV 录播 · CamwhoresBay 亚洲录播 |
 | 直播 | Stripchat 亚洲直播 · CAM4 · SOOP · XloveCam · SinParty |
 | 创作社区 | Pixiv · 红迪 · 推特（X） · myfans.jp · pixivFANBOX · 电报 |
-| 小说 | 禁忌书屋 · 色文网 · CA情色小说 · 69成人小说网 · Literotica · Lush Stories · StoriesOnline |
+| 小说 | 禁忌书屋 · 色文网 · CA情色小说 · 69成人小说网 · 爱丽丝书屋 · Literotica · Lush Stories · StoriesOnline |
 | 酒馆 | Chub AI · Character Tavern · RisuRealm |
 | 游戏资源 | 鲲 Galgame · GalgameX · 次元茶馆 · 睡时游戏站 |
 | 在线游戏 | itch.io · Gamcore |

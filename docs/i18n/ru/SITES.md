@@ -41,7 +41,7 @@
 | Записи | KoreanBJ.club 录播 · SOOP 录播 · PopkonTV 录播 · CamwhoresBay 亚洲录播 |
 | Трансляции | Stripchat 亚洲直播 · CAM4 · SOOP · XloveCam · SinParty |
 | Сообщества авторов | Pixiv · Reddit · X / Твиттер · myfans.jp · pixivFANBOX · Telegram |
-| Романы | Cool18 · Book18 · Canovel · 69story · Literotica · Lush Stories · StoriesOnline |
+| Романы | Cool18 · Book18 · Canovel · 69story · Библиотека Алисы · Literotica · Lush Stories · StoriesOnline |
 | Таверна | Chub AI · Character Tavern · RisuRealm |
 | Игровые ресурсы | KUN Galgame · GalgameX · 次元茶馆 · Shuishi Games |
 | Онлайн-игры | itch.io · Gamcore |

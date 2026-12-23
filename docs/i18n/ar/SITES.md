@@ -43,7 +43,7 @@
 | تسجيلات | KoreanBJ.club 录播 · SOOP 录播 · PopkonTV 录播 · CamwhoresBay 亚洲录播 |
 | بث مباشر | Stripchat 亚洲直播 · CAM4 · SOOP · XloveCam · SinParty |
 | مجتمعات المبدعين | Pixiv · ريديت · إكس / تويتر · myfans.jp · pixivFANBOX · تيليجرام |
-| روايات | Cool18 · Book18 · Canovel · 69story · Literotica · Lush Stories · StoriesOnline |
+| روايات | Cool18 · Book18 · Canovel · 69story · مكتبة أليس · Literotica · Lush Stories · StoriesOnline |
 | الحانة | Chub AI · Character Tavern · RisuRealm |
 | موارد الألعاب | KUN Galgame · GalgameX · 次元茶馆 · ألعاب Shuishi |
 | ألعاب عبر الإنترنت | itch.io · Gamcore |

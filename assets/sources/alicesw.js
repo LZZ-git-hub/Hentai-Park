@@ -1,11 +1,48 @@
 (function () {
   'use strict';
   const HOME = 'https://www.alicesw.com';
+  const ADULT_NOTICE = '[data-testid="adult-notice"]';
   const API = HOME + '/api/v1/';
   const PAGE_SIZE = 20;
   const ID_RE = /^[1-9]\d{0,9}$/;
   let categoryCache = null;
   let rankingCache = null;
+
+  async function readChapter(http, url, number) {
+    const response = await http.get(url, { mode: 'browser', document: true });
+    http.ensureOk(response);
+    const doc = Park.html.parse(response.body);
+    const body = doc.body;
+    if (!body) throw Park.error('PARSE', '站点响应格式无效');
+    const hidden = 'script,style,noscript,template,[hidden],[aria-hidden="true"],dialog:not([open]),.hidden';
+    for (const node of body.querySelectorAll(hidden)) node.remove();
+    for (const node of body.querySelectorAll('[style]')) {
+      if (/(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\s*(?:!important\s*)?(?:;|$)/i.test(node.getAttribute('style'))) node.remove();
+    }
+    if (body.querySelector(ADULT_NOTICE)) {
+      throw Park.error('CONFIRM_REQUIRED', '请在站点页面完成年龄确认后重试', { url });
+    }
+    const chapter = body.querySelector('section[data-chapter-id="' + number + '"]');
+    const article = chapter?.querySelector('article[data-reader-part="text"]');
+    const title = Park.html.text(chapter?.querySelector('h2') || body.querySelector('h1'));
+    // 先检查权限提示，避免把受限章节的预览当成完整正文。
+    const excluded = 'nav,aside,footer,header,h1,[class*="comment"],[id*="comment"],[class*="recommend"]';
+    for (const node of body.querySelectorAll(excluded)) node.remove();
+    const text = Park.html.text(body);
+    if (/本章需解锁|解锁本章|购买本章/.test(text)) {
+      throw Park.error('BLOCKED', '访问受限，请在原站检查权限');
+    }
+    if (/请先登录后阅读|登录后可阅读/.test(text)) {
+      throw Park.error('LOGIN_REQUIRED', '小说正文需要账号或站点权限');
+    }
+    if (response.url !== url) throw Park.error('PARSE', '站点响应格式无效');
+    if (/加载章节失败|章节加载失败/.test(text)) throw Park.error('PARSE', '小说正文为空或受限');
+    const paragraphs = Park.html.paragraphs(article);
+    if (paragraphs.length) return { title, paragraphs };
+    if (body.querySelector('main .reader-loading[aria-busy="true"]') && !doc.querySelector('html[data-hydrated]')) return null;
+    if (/正在加载章节/.test(text)) throw Park.error('TIMEOUT', '章节正文尚未加载，请重试');
+    throw Park.error('PARSE', '小说正文为空或受限');
+  }
 
   function bookId(value) {
     const id = String(value ?? '').trim();
@@ -308,7 +345,7 @@
     },
     key: 'alicesw',
     name: '爱丽丝书屋',
-    version: '0.0.4',
+    version: '0.0.5',
     minAppVersion: '0.9.2',
     type: 'novel',
     category: 'novel',
@@ -317,7 +354,18 @@
     homepage: HOME,
     domains: ['alicesw.com'],
     description: '中文小说，支持排行、分类、搜索与章节目录；正文阅读为实验功能',
-    network: { mode: 'native', vpnHint: true },
+    network: {
+      mode: 'native', vpnHint: true,
+      confirmation: {
+        selector: ADULT_NOTICE,
+        readySelector: 'main',
+        auto: {
+          checkSelector: ADULT_NOTICE + ' input[type="checkbox"][data-testid="adult-notice-check"]',
+          clickSelector: ADULT_NOTICE + ' button[data-testid="adult-notice-enter"]',
+        },
+        message: '请在站点页面完成年龄确认后重试',
+      },
+    },
     linkPatterns: ['alicesw\\.com/books/([0-9]+)'],
     idPattern: '^[1-9]\\d{0,9}$',
     defaultFeed: 'rank',
@@ -464,60 +512,12 @@
       bookId(id);
       const number = String(chapterId ?? '');
       if (!ID_RE.test(number)) throw Park.error('NOT_FOUND', '章节编号无效');
-      // 仅阅读页需要原站脚本渲染；重复导航会重新加载，不能用于轮询正文。
       const url = HOME + '/read/' + number;
-      const response = await this.http.get(url, { mode: 'browser', document: true });
-      this.http.ensureOk(response);
-      const doc = Park.html.parse(response.body);
-      const body = doc.body;
-      if (!body) throw Park.error('PARSE', '站点响应格式无效');
-      const hidden = 'script,style,noscript,template,[hidden],[aria-hidden="true"],dialog:not([open]),.hidden';
-      for (const node of body.querySelectorAll(hidden)) node.remove();
-      for (const node of body.querySelectorAll('[style]')) {
-        if (/(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\s*(?:!important\s*)?(?:;|$)/i.test(node.getAttribute('style'))) node.remove();
-      }
-      // 年龄确认不是账号登录。只检查确认控件和弹窗，不匹配小说里的同名语句。
-      for (const node of body.querySelectorAll('button,[role="button"],label,a,dialog,[role="dialog"],[aria-modal="true"]')) {
-        if (/我已年[满滿]/.test(Park.html.text(node))) {
-          throw Park.error('CONFIRM_REQUIRED', '请在站点页面完成年龄确认后重试', { url });
-        }
-      }
-      const title = Park.html.text(body.querySelector('h1'));
-      const excluded = 'nav,aside,footer,header,h1,[class*="comment"],[id*="comment"],[class*="recommend"]';
-      for (const node of body.querySelectorAll(excluded)) node.remove();
-      const text = Park.html.text(body);
-      if (/本章需解锁|解锁本章|购买本章/.test(text)) {
-        throw Park.error('BLOCKED', '访问受限，请在原站检查权限');
-      }
-      if (/请先登录后阅读|登录后可阅读/.test(text)) {
-        throw Park.error('LOGIN_REQUIRED', '小说正文需要账号或站点权限');
-      }
-      if (response.url !== url) throw Park.error('PARSE', '站点响应格式无效');
-      if (/正在加载章节/.test(text)) throw Park.error('TIMEOUT', '章节正文尚未加载，请重试');
-      if (/加载章节失败|章节加载失败/.test(text)) throw Park.error('PARSE', '小说正文为空或受限');
-
-      for (const node of body.querySelectorAll('dialog,[role="dialog"],[aria-modal="true"]')) node.remove();
-      // 优先使用明确的正文区；普通容器须直接承载段落，不按整页文本长度选外层布局。
-      const prose = 'article,pre,.prose,[class*="chapter-content"],[class*="reader-content"]';
-      let paragraphs = [];
-      let best = 0;
-      for (const node of body.querySelectorAll('article,main,section,div,pre')) {
-        if (node.querySelector('a[href],button,textarea,input,form,iframe,h2,h3,' + prose)) continue;
-        const explicit = node.matches(prose);
-        if (!explicit && Array.from(node.children).some(child =>
-          child.matches('main,section') || (child.matches('div') && child.querySelector('div,p,br'))
-        )) continue;
-        const content = Park.html.text(node);
-        if (content.length < 100 || !/[。！？…]/.test(content)) continue;
-        const lines = Park.html.paragraphs(node);
-        if (!lines.length || (!explicit && lines.filter(line => line.length > 5).length < 3)) continue;
-        if (content.length > best) {
-          paragraphs = lines;
-          best = content.length;
-        }
-      }
-      if (!paragraphs.length) throw Park.error('PARSE', '小说正文为空或受限');
-      return { title, paragraphs };
+      // Android 确认后用 fetch 恢复请求，只在返回静态加载页时再导航一次。
+      let chapter = await readChapter(this.http, url, number);
+      if (!chapter) chapter = await readChapter(this.http, url, number);
+      if (!chapter) throw Park.error('TIMEOUT', '章节正文尚未加载，请重试');
+      return chapter;
     },
   });
 })();

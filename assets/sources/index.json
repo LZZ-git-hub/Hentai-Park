@@ -854,11 +854,11 @@
     {
       "key": "alicesw",
       "name": "爱丽丝书屋",
-      "version": "0.0.2",
+      "version": "0.0.3",
       "type": "novel",
       "category": "novel",
       "file": "alicesw.js",
-      "description": "中文小说，支持排行、分类、搜索与章节目录；正文阅读暂未支持",
+      "description": "中文小说，支持排行、分类、搜索与章节目录；正文阅读为实验功能",
       "minAppVersion": "0.9.2"
     },
     {

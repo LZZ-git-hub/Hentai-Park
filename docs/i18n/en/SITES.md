@@ -46,6 +46,8 @@ When you sign in to PicACG (哔咔漫画) manually, the app keeps a session toke
 | Game resources | KUN Galgame · GalgameX · 次元茶馆 · Shuishi Games |
 | Online games | itch.io · Gamcore |
 
+Reading text on Alice Library is experimental and relies on the client reading the page after the original site’s dynamic text finishes loading; otherwise, reading may fail.
+
 Rule34Video opens on the ratings chart. You can also browse the latest or most popular videos, or explore by category.
 
 xHamster and KoreanBJ.club recordings use native playback first. For formats supported only by the site player, the app opens the playback page. In-app downloads are unavailable during web playback.

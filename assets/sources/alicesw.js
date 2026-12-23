@@ -174,7 +174,8 @@
     i18n: {
       "zh-Hant": {
         "爱丽丝书屋": "愛麗絲書屋",
-        "中文小说，支持排行、分类、搜索与章节目录；正文阅读暂未支持": "中文小說，支援排行、分類、搜尋與章節目錄；正文閱讀暫未支援",
+        "中文小说，支持排行、分类、搜索与章节目录；正文阅读为实验功能": "中文小說，支援排行、分類、搜尋與章節目錄；正文閱讀為實驗功能",
+        "章节正文尚未加载，请重试": "章節正文尚未載入，請重試",
         "排行": "排行",
         "最新": "最新",
         "分类": "分類",
@@ -192,7 +193,8 @@
       },
       "ja": {
         "爱丽丝书屋": "アリス書屋",
-        "中文小说，支持排行、分类、搜索与章节目录；正文阅读暂未支持": "中国語小説。ランキング、カテゴリ、検索、章目次に対応。本文閲覧は未対応",
+        "中文小说，支持排行、分类、搜索与章节目录；正文阅读为实验功能": "中国語小説。ランキング、カテゴリ、検索、章目次に対応。本文閲覧は試験機能です",
+        "章节正文尚未加载，请重试": "本文がまだ読み込まれていません。再試行してください",
         "排行": "ランキング",
         "最新": "最新",
         "分类": "カテゴリ",
@@ -210,7 +212,8 @@
       },
       "ko": {
         "爱丽丝书屋": "앨리스 서점",
-        "中文小说，支持排行、分类、搜索与章节目录；正文阅读暂未支持": "중국어 소설. 순위, 분류, 검색, 장 목차 지원; 본문 읽기는 미지원",
+        "中文小说，支持排行、分类、搜索与章节目录；正文阅读为实验功能": "중국어 소설. 순위, 분류, 검색, 장 목차 지원. 본문 읽기는 실험 기능입니다",
+        "章节正文尚未加载，请重试": "본문이 아직 로드되지 않았습니다. 다시 시도하세요",
         "排行": "순위",
         "最新": "최신",
         "分类": "분류",
@@ -228,7 +231,8 @@
       },
       "en": {
         "爱丽丝书屋": "Alice Library",
-        "中文小说，支持排行、分类、搜索与章节目录；正文阅读暂未支持": "Chinese novels with rankings, categories, search and chapter lists; text reading is not yet supported",
+        "中文小说，支持排行、分类、搜索与章节目录；正文阅读为实验功能": "Chinese novels with rankings, categories, search and chapter lists. Reading is experimental.",
+        "章节正文尚未加载，请重试": "Chapter text has not loaded yet. Please try again.",
         "排行": "Rankings",
         "最新": "Latest",
         "分类": "Categories",
@@ -246,7 +250,8 @@
       },
       "es": {
         "爱丽丝书屋": "Biblioteca Alice",
-        "中文小说，支持排行、分类、搜索与章节目录；正文阅读暂未支持": "Novelas en chino con rankings, categorías, búsqueda y listas de capítulos; la lectura del texto aún no está disponible",
+        "中文小说，支持排行、分类、搜索与章节目录；正文阅读为实验功能": "Novelas en chino con rankings, categorías, búsqueda y listas de capítulos. La lectura es experimental.",
+        "章节正文尚未加载，请重试": "El texto del capítulo aún no se ha cargado. Inténtalo de nuevo.",
         "排行": "Ranking",
         "最新": "Novedades",
         "分类": "Categorías",
@@ -264,7 +269,8 @@
       },
       "ru": {
         "爱丽丝书屋": "Библиотека Алисы",
-        "中文小说，支持排行、分类、搜索与章节目录；正文阅读暂未支持": "Китайские романы: рейтинги, категории, поиск и оглавление; чтение текста пока недоступно",
+        "中文小说，支持排行、分类、搜索与章节目录；正文阅读为实验功能": "Китайские романы: рейтинги, категории, поиск и оглавление. Чтение текста — экспериментальная функция.",
+        "章节正文尚未加载，请重试": "Текст главы ещё не загрузился. Повторите попытку.",
         "排行": "Рейтинг",
         "最新": "Новинки",
         "分类": "Категории",
@@ -282,7 +288,8 @@
       },
       "ar": {
         "爱丽丝书屋": "مكتبة أليس",
-        "中文小说，支持排行、分类、搜索与章节目录；正文阅读暂未支持": "روايات صينية مع التصنيفات والبحث وفهرس الفصول؛ قراءة النص غير متاحة بعد",
+        "中文小说，支持排行、分类、搜索与章节目录；正文阅读为实验功能": "روايات صينية مع التصنيفات والبحث وفهرس الفصول. قراءة النص ميزة تجريبية.",
+        "章节正文尚未加载，请重试": "لم يتم تحميل نص الفصل بعد. حاول مرة أخرى.",
         "排行": "الترتيب",
         "最新": "الأحدث",
         "分类": "التصنيفات",
@@ -301,7 +308,7 @@
     },
     key: 'alicesw',
     name: '爱丽丝书屋',
-    version: '0.0.2',
+    version: '0.0.3',
     minAppVersion: '0.9.2',
     type: 'novel',
     category: 'novel',
@@ -309,7 +316,7 @@
     color: '#6F4BD8',
     homepage: HOME,
     domains: ['alicesw.com'],
-    description: '中文小说，支持排行、分类、搜索与章节目录；正文阅读暂未支持',
+    description: '中文小说，支持排行、分类、搜索与章节目录；正文阅读为实验功能',
     network: { mode: 'native', vpnHint: true },
     linkPatterns: ['alicesw\\.com/books/([0-9]+)'],
     idPattern: '^[1-9]\\d{0,9}$',
@@ -452,6 +459,51 @@
           : [],
         chapters: chapters.length ? chapters : null,
       };
+    },
+    async textChapter(id, chapterId) {
+      bookId(id);
+      const number = String(chapterId ?? '');
+      if (!ID_RE.test(number)) throw Park.error('NOT_FOUND', '章节编号无效');
+      // 仅阅读页需要原站脚本渲染；重复导航会重新加载，不能用于轮询正文。
+      const url = HOME + '/read/' + number;
+      const response = await this.http.get(url, { mode: 'browser', document: true });
+      this.http.ensureOk(response);
+      const doc = Park.html.parse(response.body);
+      const body = doc.body;
+      if (!body) throw Park.error('PARSE', '站点响应格式无效');
+      for (const node of body.querySelectorAll('script,style,noscript,template,[hidden],[aria-hidden="true"]')) node.remove();
+      const text = Park.html.text(body);
+      if (/我已年满|我已年滿|请先登录后阅读|登录后可阅读|本章需解锁|解锁本章|购买本章/.test(text)) {
+        throw Park.error('LOGIN_REQUIRED', '小说正文需要账号或站点权限');
+      }
+      if (response.url !== url) throw Park.error('PARSE', '站点响应格式无效');
+      if (/正在加载章节/.test(text)) throw Park.error('TIMEOUT', '章节正文尚未加载，请重试');
+      if (/加载章节失败|章节加载失败/.test(text)) throw Park.error('PARSE', '小说正文为空或受限');
+
+      const title = Park.html.text(body.querySelector('h1'));
+      const excluded = 'nav,aside,footer,header,[role="dialog"],h1,[class*="comment"],[id*="comment"],[class*="recommend"]';
+      for (const node of body.querySelectorAll(excluded)) node.remove();
+      // 优先使用明确的正文区；普通容器须直接承载段落，不按整页文本长度选外层布局。
+      const prose = 'article,pre,.prose,[class*="chapter-content"],[class*="reader-content"]';
+      let paragraphs = [];
+      let best = 0;
+      for (const node of body.querySelectorAll('article,main,section,div,pre')) {
+        if (node.querySelector('a[href],button,textarea,input,form,iframe,h2,h3,' + prose)) continue;
+        const explicit = node.matches(prose);
+        if (!explicit && Array.from(node.children).some(child =>
+          child.matches('main,section') || (child.matches('div') && child.querySelector('div,p,br'))
+        )) continue;
+        const content = Park.html.text(node);
+        if (content.length < 100 || !/[。！？…]/.test(content)) continue;
+        const lines = Park.html.paragraphs(node);
+        if (!lines.length || (!explicit && lines.filter(line => line.length > 5).length < 3)) continue;
+        if (content.length > best) {
+          paragraphs = lines;
+          best = content.length;
+        }
+      }
+      if (!paragraphs.length) throw Park.error('PARSE', '小说正文为空或受限');
+      return { title, paragraphs };
     },
   });
 })();

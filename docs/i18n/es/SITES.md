@@ -46,6 +46,8 @@ Al iniciar sesión manualmente en PicACG (哔咔漫画), la aplicación conserva
 | Recursos de juegos | KUN Galgame · GalgameX · 次元茶馆 · Juegos Shuishi |
 | Juegos en línea | itch.io · Gamcore |
 
+La lectura del texto de Biblioteca Alice es una función experimental y depende de que el cliente lea la página después de que termine de cargar el texto dinámico del sitio original; de lo contrario, puede que no se pueda leer.
+
 Rule34Video muestra primero los vídeos mejor valorados. También puedes ver los más recientes, los más populares o explorar por categoría.
 
 xHamster y las grabaciones de KoreanBJ.club usan primero el reproductor nativo. Para formatos exclusivos del sitio, la aplicación abre la página de reproducción. La reproducción web no permite descargas en la aplicación.
